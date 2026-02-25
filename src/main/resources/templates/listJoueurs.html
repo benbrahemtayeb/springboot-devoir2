@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+<head><meta charset="utf-8"><title>Liste des Joueurs</title></head>
+<body>
+<div th:replace="template"></div>
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header"><h5>Liste des Joueurs</h5></div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <tr class="table-dark">
+                    <th>ID</th><th>Nom Joueur</th><th>Prix (€)</th><th>Date Création</th><th>Action</th>
+                </tr>
+                <tr th:each="p:${Joueurs.content}">
+                    <td th:text="${p.idJoueur}"></td>
+                    <td th:text="${p.nomJoueur}"></td>
+                    <td th:text="${p.prixJoueur}"></td>
+                    <td th:text="${#dates.format(p.dateCreation, 'dd/MM/yyyy')}"></td>
+                    <td><a class="btn btn-danger btn-sm"
+                           onclick="return confirm('Etes-vous sûr ?')"
+                           th:href="@{supprimerJoueur(id=${p.idJoueur}, page=${currentPage}, size=${size})}">Supprimer</a>
+                    </td>
+                </tr>
+            </table>
+            <ul class="nav nav-pills">
+                <li th:each="page,status:${pages}">
+                    <a th:class="${status.index == currentPage ? 'btn btn-primary m-1' : 'btn btn-outline-primary m-1'}"
+                       th:href="@{ListJoueurs(page=${status.index}, size=${size})}"
+                       th:text="${status.index}"></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>
