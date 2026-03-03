@@ -10,13 +10,13 @@
         <div class="card-body">
             <table class="table table-striped table-bordered">
                 <tr class="table-dark">
-                    <th>ID</th><th>Nom Joueur</th><th>Prix (€)</th><th>Date Création</th><th>Action</th>
+                    <th>ID</th><th>Nom Joueur</th><th>Prix (€)</th><th>Date Transfert</th><th>Action</th>
                 </tr>
                 <tr th:each="p:${Joueurs.content}">
                     <td th:text="${p.idJoueur}"></td>
                     <td th:text="${p.nomJoueur}"></td>
                     <td th:text="${p.prixJoueur}"></td>
-                    <td th:text="${#dates.format(p.dateCreation, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${#dates.format(p.dateTransfert, 'dd/MM/yyyy')}"></td>
                     <td><a class="btn btn-danger btn-sm"
                            onclick="return confirm('Etes-vous sûr ?')"
                            th:href="@{supprimerJoueur(id=${p.idJoueur}, page=${currentPage}, size=${size})}">Supprimer</a>

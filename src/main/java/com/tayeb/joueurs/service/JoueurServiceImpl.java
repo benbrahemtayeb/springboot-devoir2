@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+
+import com.tayeb.joueurs.entities.Equipe;
 import com.tayeb.joueurs.entities.Joueur;
 import com.tayeb.joueurs.repos.JoueurRepository;
 
@@ -35,5 +37,33 @@ public class JoueurServiceImpl implements JoueurService {
     @Override
     public Page<Joueur> getAllJoueursParPage(int page, int size) {
         return joueurRepository.findAll(PageRequest.of(page, size));
+    }
+    @Override
+    public List<Joueur> findByNomJoueur(String nom) {
+    	return joueurRepository.findByNomJoueur(nom);
+    }
+    @Override
+    public List<Joueur> findByNomJoueurContains(String nom) {
+    	return joueurRepository.findByNomJoueurContains(nom);
+    }
+    @Override
+    public List<Joueur> findByNomPrix(String nom, Double prix) {
+    	return joueurRepository.findByNomPrix(nom, prix);
+    }
+    @Override
+    public List<Joueur> findByEquipe(Equipe equipe) {
+    	return joueurRepository.findByEquipe(equipe);
+    }
+    @Override
+    public List<Joueur> findByEquipeIdCat(Long id) {
+    	return joueurRepository.findByEquipeIdEquipe(id);
+    }
+    @Override
+    public List<Joueur> findByOrderByNomJoueurAsc() {
+    	return joueurRepository.findByOrderByNomJoueurAsc();
+    }
+    @Override
+    public List<Joueur> trierJoueursNomsPrix() {
+    	return joueurRepository.trierJoueursNomsPrix();
     }
 }

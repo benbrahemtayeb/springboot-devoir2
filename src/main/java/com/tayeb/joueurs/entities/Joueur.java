@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 @Entity
 public class Joueur {
 	@Id
@@ -12,15 +13,23 @@ public class Joueur {
 	private Long idJoueur;
 	private String nomJoueur;
 	private Double prixJoueur;
-	private Date dateCreation;
+	private Date dateTransfert;
+	@ManyToOne
+	private Equipe equipe;
 	public Joueur() {
 		super();
 	}
-	public Joueur(String nomJoueur, Double prixJoueur, Date dateCreation) {
+	public Joueur(String nomJoueur, Double prixJoueur, Date dateTransfert) {
 		super();
 		this.nomJoueur = nomJoueur;
 		this.prixJoueur = prixJoueur;
-		this.dateCreation = dateCreation;
+		this.dateTransfert = dateTransfert;
+	}
+	public Equipe getEquipe() {
+		return equipe;
+	}
+	public void setEquipe(Equipe equipe) {
+		this.equipe=equipe;
 	}
 	public Long getIdJoueur() {
 		return idJoueur;
@@ -40,17 +49,17 @@ public class Joueur {
 	public void setPrixJoueur(Double prixJoueur) {
 		this.prixJoueur = prixJoueur;
 	}
-	public Date getDateCreation() {
-		return dateCreation;
+	public Date getDateTransfert() {
+		return dateTransfert;
 	}
-	public void setDateCreation(Date dateCreation) {
-		this.dateCreation = dateCreation;
+	public void setDateTransfert(Date dateTransfert) {
+		this.dateTransfert = dateTransfert;
 	}
 	@Override
 	public String toString() {
 		return "Joueur [idJoueur=" + idJoueur + ", nomJoueur=" +
 		nomJoueur + ", prixJoueur=" + prixJoueur
-		+ ", dateCreation=" + dateCreation + "]";
+		+ ", dateTransfert=" + dateTransfert + "]";
 	}
 }
 

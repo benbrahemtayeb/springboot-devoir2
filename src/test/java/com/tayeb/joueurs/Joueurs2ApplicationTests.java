@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 
+import com.tayeb.joueurs.entities.Equipe;
 import com.tayeb.joueurs.entities.Joueur;
 import com.tayeb.joueurs.repos.JoueurRepository;
 import com.tayeb.joueurs.service.JoueurService;
@@ -53,7 +54,7 @@ class Joueurs2ApplicationTests {
 	@Test
 	public void testFindByNomJoueurContains()
 	{
-		Page<Joueur> jous = joueurService.getAllJoueursParPage(0,2);
+		/*Page<Joueur> jous = joueurService.getAllJoueursParPage(0,2);
 		System.out.println(jous.getSize());
 		System.out.println(jous.getTotalElements());
 		System.out.println(jous.getTotalPages());
@@ -64,5 +65,59 @@ class Joueurs2ApplicationTests {
 		{
 			System.out.println(p);
 		} */
+		List<Joueur> joueurs=joueurRepository.findByNomJoueurContains("Messi");
+		for (Joueur p : joueurs)
+		{
+			System.out.println(p);
+		} 
+
+	}
+	@Test
+	public void testFindByNomjoueur()
+	{
+		List<Joueur> joueurs = joueurRepository.findByNomJoueur("Salah");
+		for (Joueur j : joueurs)
+		{
+			System.out.println(j);
+		}
+	}
+	@Test
+	public void testfindByEquipe()
+	{
+		Equipe eqp = new Equipe();
+		eqp.setIdEquipe(1L);
+		List<Joueur> joueurs = joueurRepository.findByEquipe(eqp);
+		for (Joueur j : joueurs)
+		{
+			System.out.println(j);
+		}
+	}
+	@Test
+	public void findByEquipeIdEquipe()
+	{
+		List<Joueur> joueurs = joueurRepository.findByEquipeIdEquipe(1L);
+		for (Joueur j : joueurs)
+		{
+			System.out.println(j);
+		}
+	}
+	@Test
+	public void testfindByOrderByNomJoueurAsc()
+	{
+		List<Joueur> joueurs =
+				joueurRepository.findByOrderByNomJoueurAsc();
+		for (Joueur j : joueurs)
+		{
+			System.out.println(j);
+		}
+	}
+	@Test
+	public void testTrierJoueursNomsPrix()
+	{
+		List<Joueur> joueurs = joueurRepository.trierJoueursNomsPrix();
+		for (Joueur j: joueurs)
+		{
+			System.out.println(j);
+		}
 	}
 }

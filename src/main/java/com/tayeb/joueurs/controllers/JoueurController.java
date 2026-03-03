@@ -36,7 +36,7 @@ public class JoueurController {
     public String saveJoueur(@ModelAttribute("Joueur") Joueur joueur,
             @RequestParam("date") String date, ModelMap modelMap) throws ParseException {
         SimpleDateFormat dateformat = new SimpleDateFormat("yyyy-MM-dd");
-        joueur.setDateCreation(dateformat.parse(date));
+        joueur.setDateTransfert(dateformat.parse(date));
         Joueur saved = joueurService.saveJoueur(joueur);
         modelMap.addAttribute("msg", "Joueur enregistré avec Id " + saved.getIdJoueur());
         return "createJoueur";
@@ -65,7 +65,7 @@ public class JoueurController {
     public String updateJoueur(@ModelAttribute("Joueur") Joueur joueur,
             @RequestParam("date") String date, ModelMap modelMap) throws ParseException {
         SimpleDateFormat dateformat = new SimpleDateFormat("yyyy-MM-dd");
-        joueur.setDateCreation(dateformat.parse(date));
+        joueur.setDateTransfert(dateformat.parse(date));
         joueurService.updateJoueur(joueur);
         Page<Joueur> jous = joueurService.getAllJoueursParPage(0, 3);
         modelMap.addAttribute("Joueurs", jous);
